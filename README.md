@@ -74,4 +74,4 @@ The following screenshots demonstrate the main features and interfaces of the De
 ![Admin Dashboard Bottom](Screenshots/09-admin-dashboard-bottom.png.png)
 
 ### 10. Asset Management
-![Asset Management](Screenshots/10-asset-management.png.png)
+![Asset Management](Screenshots/10-asset-management.png.png) 
