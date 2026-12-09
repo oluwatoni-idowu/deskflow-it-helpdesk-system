@@ -75,11 +75,3 @@ The following screenshots demonstrate the main features and interfaces of the De
 
 ### 10. Asset Management
 ![Asset Management](Screenshots/10-asset-management.png.png)
-
-## Project Purpose
-
-This project demonstrates the application of software development concepts to IT service management, including database integration, role-based access control, ticket management, and asset management.
-
-## Disclaimer
-
-DeskFlow is an academic software development project created for demonstration and learning purposes. It is not presented as a production-ready IT service management platform.
