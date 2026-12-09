@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New ticket | DeskFlow IT</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark">D</span>DeskFlow <b>IT</b>
+    </a>
+    <nav>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/tickets}">Tickets</a>
+        <a th:href="@{/assets}">Assets</a>
+    </nav>
+</header>
+
+<main class="form-wrap">
+    <a class="back" th:href="@{/}">← Dashboard</a>
+
+    <p class="eyebrow">IT SUPPORT</p>
+    <h1>Submit a support ticket</h1>
+    <p class="muted">
+        Tell the IT team what is happening. Include enough detail to help them diagnose the issue.
+    </p>
+
+    <form class="panel form"
+          th:action="@{/employee/tickets}"
+          th:object="${form}"
+          method="post">
+
+        <label>
+            Issue title
+            <input th:field="*{title}"
+                   required
+                   maxlength="140"
+                   placeholder="e.g. Laptop cannot connect to Wi-Fi">
+            <small class="field-error" th:errors="*{title}"></small>
+        </label>
+
+        <label>
+            Category
+            <select th:field="*{category}">
+                <option value="Hardware">Hardware</option>
+                <option value="Software">Software</option>
+                <option value="Network">Network</option>
+                <option value="Printer">Printer</option>
+                <option value="Account access">Account access</option>
+                <option value="Other">Other</option>
+            </select>
+        </label>
+
+        <label>
+            Priority
+            <select th:field="*{priority}">
+                <option th:each="p : ${T(com.deskflow.it.Priority).values()}"
+                        th:value="${p}"
+                        th:text="${p}">MEDIUM</option>
+            </select>
+        </label>
+
+        <label>
+            Description
+            <textarea th:field="*{description}"
+                      rows="6"
+                      required
+                      maxlength="3000"
+                      placeholder="Describe what happened, any error message, and when it started."></textarea>
+            <small class="field-error" th:errors="*{description}"></small>
+        </label>
+
+        <div class="form-actions">
+            <a class="btn secondary" th:href="@{/}">Cancel</a>
+            <button class="btn primary" type="submit">Submit ticket →</button>
+        </div>
+
+    </form>
+</main>
+
+</body>
+</html>

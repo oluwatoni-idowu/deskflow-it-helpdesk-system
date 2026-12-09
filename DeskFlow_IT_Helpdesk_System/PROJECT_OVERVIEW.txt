@@ -1,0 +1,7 @@
+DeskFlow IT — initial complete project package
+Main class: com.deskflow.it.DeskFlowApplication
+Port: 8081
+Database: deskflow_it_db
+Java: 17+ (Java 25 compatible)
+Build: Maven
+See README.md for setup, demo accounts, and manual verification.
